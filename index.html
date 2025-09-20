@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Destinations</title>
+    <style>
+        /* --- Google Font --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        /* --- Basic Reset & Dark Theme --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: #1c1c1c;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #00aaff;
+        }
+
+        /* --- Main Content Area --- */
+        .container {
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .main-subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 3rem;
+        }
+
+        /* --- Destination Grid --- */
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* --- Card Styling --- */
+        .card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            height: 400px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease, filter 0.4s ease;
+            filter: grayscale(50%) brightness(0.7); /* Slightly desaturated and dark */
+        }
+
+        /* --- Card Overlay --- */
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            padding: 2rem 1.5rem 1.5rem;
+            transform: translateY(100%); /* Start hidden below the card */
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+        
+        .card-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        /* --- Hover Effects --- */
+        .card:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%) brightness(1); /* Full color and normal brightness */
+        }
+
+        .card:hover .card-overlay {
+            transform: translateY(0); /* Slide into view */
+            opacity: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="nav-logo">Voyage</a>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Destinations</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1 class="main-title">Explore Amazing Destinations</h1>
+        <p class="main-subtitle">Discover breathtaking landscapes and vibrant cities around the world.</p>
+
+        <div class="destination-grid">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760c0341?q=80&w=2070" alt="Paris">
+                <div class="card-overlay">
+                    <h2 class="card-title">Paris, France</h2>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=2070" alt="Tokyo">
+                <div class="card-overlay">
+                    <h2 class="card-title">Tokyo, Japan</h2>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1527333656-53673a998935?q=80&w=2070" alt="Grand Canyon">
+                <div class="card-overlay">
+                    <h2 class="card-title">Grand Canyon, USA</h2>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?q=80&w=2072" alt="Maldives">
+                <div class="card-overlay">
+                    <h2 class="card-title">The Maldives</h2>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1996" alt="Rome">
+                <div class="card-overlay">
+                    <h2 class="card-title">Rome, Italy</h2>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1536431311719-398b6de5981f?q=80&w=1974" alt="Iceland">
+                <div class="card-overlay">
+                    <h2 class="card-title">Iceland</h2>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
